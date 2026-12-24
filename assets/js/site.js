@@ -86,4 +86,29 @@
     toc.open = true;
   }
 
+  /* ---- FAQ: filter the questions on the page as the user types ---- */
+  var search = document.getElementById("faq-search");
+  if (search) {
+    var filter = function () {
+      var words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var found = 0;
+      document.querySelectorAll(".faq-group").forEach(function (group) {
+        var shown = 0;
+        group.querySelectorAll(".faq-item").forEach(function (item) {
+          var text = item.textContent.toLowerCase();
+          item.hidden = !words.every(function (w) { return text.indexOf(w) !== -1; });
+          if (!item.hidden) shown++;
+        });
+        group.hidden = shown === 0;
+        found += shown;
+      });
+      document.getElementById("faq-empty").hidden = found > 0;
+      if (toc) toc.hidden = words.length > 0; // its links could point at hidden sections
+      document.getElementById("faq-count").textContent =
+        words.length ? found + (found === 1 ? " question" : " questions") : "";
+    };
+    search.addEventListener("input", filter);
+    filter(); // the browser may restore the typed text after Back
+  }
+
 })();

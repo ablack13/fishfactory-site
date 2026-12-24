@@ -979,3 +979,39 @@ html.webview[data-theme="dark"] {
   .prose a { text-decoration: none; }
   .prose section { break-inside: avoid-page; }
 }
+
+/* ---------- FAQ: search field and questions (fyrlo/faq.html) ---------- */
+.faq-search { margin-top: 1.75rem; }
+.no-js .faq-search { display: none; }
+.faq-search input {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  font: inherit;
+  color: var(--doc-text);
+  background: var(--doc-card);
+  border: 1px solid var(--doc-line);
+  border-radius: var(--radius-pill);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.faq-search input::placeholder { color: var(--doc-muted); }
+.faq-item {
+  margin-top: 0.75rem;
+  background: var(--doc-card);
+  border: 1px solid var(--doc-line);
+  border-radius: 0.75rem;
+}
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; flex: none; color: var(--doc-muted); }
+.faq-item[open] summary::after { content: "–"; }
+.prose .faq-item p { margin: 0; padding: 0 1.25rem 1.125rem; }
